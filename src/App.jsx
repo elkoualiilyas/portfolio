@@ -1,19 +1,10 @@
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import Projects from './components/Projects'
-import Contact from './components/Contact'
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Projects from './components/Projects';
+import Experience from './components/Experience';
+import Certifications from './components/Certifications';
+import Contact from './components/Contact';
 
-function App() {
-  return (
-    <div className="min-h-screen bg-primary">
-      <Navbar />
-      <main>
-        <Hero />
-        <Projects />
-        <Contact />
-      </main>
-    </div>
-  )
+export default function App() {
+  return <div className="min-h-screen bg-primary"><Navbar /><main id="main"><Hero /><Projects /><Experience /><Certifications /><Contact /></main></div>;
 }
-
-export default App
