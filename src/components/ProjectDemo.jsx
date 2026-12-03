@@ -1,14 +1,19 @@
 import { useEffect, useState } from 'react';
 import demos from '../data/projectDemos.json';
 import './ProjectDemo.css';
+import ProjectDemoScene from './ProjectDemoScene';
 
 const STEP_DURATION = 3000;
 
-function DemoPlayer({ demo }) {
+function DemoPlayer({ demo, projectId }) {
   const [active, setActive] = useState(-1);
   const [playing, setPlaying] = useState(false);
+  const [consent, setConsent] = useState(true);
   const last = demo.steps.length - 1;
-  const step = demo.steps[active];
+  const blocked = projectId === 'kyc-blockchain' && !consent;
+  let step = demo.steps[active];
+  if (blocked && active === 2) step = { signal: 'CONSENTEMENT / REFUSÉ', sample: 'Banque Démo B · Demande KYC-042 refusée', detail: 'Le refus empêche la banque demandeuse d’accéder au dossier.' };
+  if (blocked && active === 3) step = { signal: 'ACCÈS / BLOQUÉ', sample: 'KYC-042 · Aucun fichier transmis', detail: 'Le portail rejette le téléchargement et journalise la décision.' };
 
   useEffect(() => {
     if (!playing || active === last) return;
@@ -41,6 +46,22 @@ function DemoPlayer({ demo }) {
       <h3 id="project-demo-title">{demo.hook}</h3>
       <p>{demo.scenario}</p>
 
+      {projectId === 'kyc-blockchain' && (
+        <label className="project-demo-choice">
+          Décision du client
+          <select value={consent ? 'allow' : 'deny'} onChange={event => { setConsent(event.target.value === 'allow'); select(-1); }}>
+            <option value="allow">Autoriser le partage</option>
+            <option value="deny">Refuser le partage</option>
+          </select>
+        </label>
+      )}
+      <ProjectDemoScene projectId={projectId} stage={active} paused={!playing} blocked={blocked} />
+      <div className="project-demo-controls" role="group" aria-label="Contrôles de lecture">
+        <button type="button" onClick={togglePlayback}>{playing ? 'Pause' : active < 0 ? 'Lire' : active === last ? 'Relancer' : 'Reprendre'}</button>
+        <button type="button" onClick={replay} disabled={active < 0 || (playing && active === 0)}>Rejouer</button>
+        <button type="button" onClick={() => select(active + 1)} disabled={active === last}>Étape suivante</button>
+      </div>
+
       <div className="project-demo-steps" role="group" aria-label="Étapes de la démonstration">
         {demo.steps.map((item, index) => (
           <button type="button" key={item.label} onClick={() => select(index)} aria-current={active === index ? 'step' : undefined} data-completed={active > index}>
@@ -61,17 +82,12 @@ function DemoPlayer({ demo }) {
         ) : <p>Lancez la lecture ou sélectionnez une étape pour voir son résultat.</p>}
       </div>
 
-      <div className="project-demo-controls" role="group" aria-label="Contrôles de lecture">
-        <button type="button" onClick={togglePlayback}>{playing ? 'Pause' : active < 0 ? 'Lire' : active === last ? 'Relancer' : 'Reprendre'}</button>
-        <button type="button" onClick={replay} disabled={active < 0 || (playing && active === 0)}>Rejouer</button>
-        <button type="button" onClick={() => select(active + 1)} disabled={active === last}>Étape suivante</button>
-      </div>
-      <p className="project-demo-outcome" hidden={active !== last}><strong>Résultat simulé</strong> · {demo.outcome}</p>
+      <p className="project-demo-outcome" hidden={active !== last}><strong>Résultat simulé</strong> · {blocked ? 'Le dossier reste chiffré et aucun document n’est transmis.' : demo.outcome}</p>
     </section>
   );
 }
 
 export default function ProjectDemo({ projectId }) {
   const demo = demos[projectId];
-  return demo ? <DemoPlayer key={projectId} demo={demo} /> : null;
+  return demo ? <DemoPlayer key={projectId} demo={demo} projectId={projectId} /> : null;
 }

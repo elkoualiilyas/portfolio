@@ -141,3 +141,21 @@
 @media (prefers-reduced-motion: reduce) {
   .project-demo-progress::-webkit-progress-value { transition: none; }
 }
+
+.project-demo-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .75rem;
+  font-size: .875rem;
+}
+
+.project-demo-choice select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .35rem .5rem;
+  border: 1px solid #ffffff45;
+  border-radius: 6px;
+  background: #102139;
+}
