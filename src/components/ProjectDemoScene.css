@@ -97,3 +97,9 @@
 
 .project-art .project-number { top: 10px; left: 15px; }
 .project-art .project-art-label { bottom: 8px; left: 15px; }
+
+.project-card .project-art {
+  height: auto;
+  min-height: 180px;
+  padding-block: 29px 27px;
+}
