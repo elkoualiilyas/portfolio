@@ -1,0 +1,143 @@
+.project-demo {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid color-mix(in srgb, var(--demo-accent) 30%, transparent);
+  border-radius: 12px;
+  background: #0a192f;
+  overflow-wrap: anywhere;
+}
+
+.project-demo .project-demo-label {
+  margin-bottom: .5rem;
+  color: var(--demo-accent);
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.project-demo-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  margin-top: 1rem;
+}
+
+.project-demo-steps button,
+.project-demo-controls button {
+  min-height: 44px;
+  border: 1px solid #ffffff26;
+  border-radius: 8px;
+  padding: .5rem .75rem;
+  font-size: .875rem;
+  transition: background-color .25s ease, border-color .25s ease;
+}
+
+.project-demo-steps button {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  text-align: left;
+}
+
+.project-demo-steps strong,
+.project-demo-steps small {
+  display: block;
+}
+
+.project-demo-steps small {
+  margin-top: .25rem;
+  color: #afbdd3;
+  font-size: .8125rem;
+}
+
+.project-demo-number,
+.project-demo-sample strong {
+  color: var(--demo-accent);
+  font-family: ui-monospace, monospace;
+}
+
+.project-demo-steps button[data-completed='true'] {
+  border-color: color-mix(in srgb, var(--demo-accent) 35%, transparent);
+}
+
+.project-demo button:not(:disabled):hover,
+.project-demo-steps button[aria-current='step'] {
+  border-color: var(--demo-accent);
+  background: color-mix(in srgb, var(--demo-accent) 10%, transparent);
+}
+
+.project-demo-progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin: .875rem 0;
+  appearance: none;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #ffffff16;
+  accent-color: var(--demo-accent);
+}
+
+.project-demo-progress::-webkit-progress-bar {
+  background: #ffffff16;
+}
+
+.project-demo-progress::-webkit-progress-value {
+  background: var(--demo-accent);
+  transition: width .35s ease;
+}
+
+.project-demo-progress::-moz-progress-bar {
+  background: var(--demo-accent);
+}
+
+.project-demo-event {
+  min-height: 9rem;
+  padding: .875rem;
+  border-radius: 8px;
+  background: #102139;
+}
+
+.project-demo-sample {
+  animation: project-demo-enter .3s ease both;
+}
+
+.project-demo-sample code {
+  display: block;
+  margin: .25rem 0;
+  color: #edf3ff;
+  font-size: .875rem;
+}
+
+@keyframes project-demo-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.project-demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .875rem;
+}
+
+.project-demo-controls button:first-child {
+  min-width: 6rem;
+  border-color: var(--demo-accent);
+  color: var(--demo-accent);
+}
+
+.project-demo-controls button:disabled {
+  opacity: .5;
+}
+
+.project-demo-outcome {
+  margin-top: .75rem;
+}
+
+@media (max-width: 700px) {
+  .project-demo-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-demo-progress::-webkit-progress-value { transition: none; }
+}

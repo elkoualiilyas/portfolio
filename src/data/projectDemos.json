@@ -1,0 +1,290 @@
+{
+  "agentic-soc": {
+    "accent": "#64ffda",
+    "hook": "Du signal de sécurité à l’investigation assistée.",
+    "scenario": "Une alerte de sécurité fictive arrive dans le SOC.",
+    "steps": [
+      {
+        "label": "Détecter",
+        "tech": "Wazuh · Zeek · Suricata",
+        "detail": "Un événement de laboratoire remonte des outils de supervision.",
+        "signal": "ALERTE / À QUALIFIER",
+        "sample": "Alerte SOC-042 · Poste LAB-07 · Connexion inhabituelle"
+      },
+      {
+        "label": "Enrichir",
+        "tech": "OpenCTI · OpenVAS · Shodan · VirusTotal",
+        "detail": "Le contexte de menace, de vulnérabilité et de réputation est rapproché de l’alerte.",
+        "signal": "CONTEXTE / DISPONIBLE",
+        "sample": "Contexte LAB-07 · Actif de test · Réputation inconnue"
+      },
+      {
+        "label": "Investiguer",
+        "tech": "TheHive · Cortex · IA locale",
+        "detail": "Les outils d’investigation et l’agent local assistent l’analyste dans sa lecture du contexte.",
+        "signal": "ANALYSE / ASSISTÉE",
+        "sample": "Dossier SOC-042 · Synthèse des signaux à relire"
+      },
+      {
+        "label": "Qualifier",
+        "tech": "Analyste SOC",
+        "detail": "L’analyste examine les éléments et décide de la suite à donner.",
+        "signal": "REVUE / HUMAINE",
+        "sample": "Décision analyste · Surveillance renforcée"
+      }
+    ],
+    "outcome": "Une investigation mieux contextualisée, avec décision humaine."
+  },
+  "wazuh-ml": {
+    "accent": "#c1b0ff",
+    "hook": "De l’alerte à la réponse réseau.",
+    "scenario": "Un scénario SSH simulé déclenche une alerte Wazuh.",
+    "steps": [
+      {
+        "label": "Collecter",
+        "tech": "Windows · Ubuntu",
+        "detail": "Les agents transmettent les événements de sécurité au manager Wazuh.",
+        "signal": "ÉVÉNEMENT / REÇU",
+        "sample": "Ubuntu LAB-01 · Authentification SSH refusée"
+      },
+      {
+        "label": "Détecter",
+        "tech": "Wazuh",
+        "detail": "Le manager identifie un événement suspect et transmet ses caractéristiques.",
+        "signal": "ALERTE / SSH",
+        "sample": "Alerte SSH · Source 192.0.2.42"
+      },
+      {
+        "label": "Classer",
+        "tech": "Flask · Random Forest · XGBoost",
+        "detail": "Le microservice de classification confronte les prédictions des modèles ; le vote illustratif retient la classe malveillante.",
+        "signal": "CLASSE / MALVEILLANTE",
+        "sample": "Random Forest et XGBoost · Classe retenue : malveillante"
+      },
+      {
+        "label": "Contenir",
+        "tech": "Active Response · pfSense",
+        "detail": "Dans ce scénario fictif, la réponse active crée une règle de blocage réseau.",
+        "signal": "RÈGLE / SIMULÉE",
+        "sample": "pfSense · Blocage simulé de 192.0.2.42"
+      }
+    ],
+    "outcome": "Une chaîne défensive de détection, qualification et confinement."
+  },
+  "kyc-blockchain": {
+    "accent": "#ffd0a1",
+    "hook": "Partager un dossier sans perdre le contrôle.",
+    "scenario": "Une banque demande un dossier KYC fictif déjà constitué.",
+    "steps": [
+      {
+        "label": "Déposer",
+        "tech": "React · FastAPI",
+        "detail": "Un dossier de démonstration est déposé via le portail.",
+        "signal": "DOSSIER / FICTIF",
+        "sample": "Dossier KYC-042 · Banque Démo A"
+      },
+      {
+        "label": "Protéger",
+        "tech": "AES-GCM · IPFS · SHA-256",
+        "detail": "Le document est chiffré hors chaîne ; son empreinte sert au contrôle d’intégrité.",
+        "signal": "DOCUMENT / CHIFFRÉ",
+        "sample": "KYC-042 · Fichier chiffré sur IPFS · Empreinte vérifiée"
+      },
+      {
+        "label": "Autoriser",
+        "tech": "Hyperledger Fabric",
+        "detail": "Le consentement approuvé et les empreintes sont vérifiés dans le flux permissionné.",
+        "signal": "CONSENTEMENT / APPROUVÉ",
+        "sample": "Banque Démo B · Consentement accordé pour KYC-042"
+      },
+      {
+        "label": "Partager",
+        "tech": "FastAPI · PostgreSQL",
+        "detail": "Le contrôle d’accès permet le téléchargement autorisé et l’historisation de l’échange.",
+        "signal": "ACCÈS / AUTORISÉ",
+        "sample": "KYC-042 · Téléchargement autorisé et journalisé"
+      }
+    ],
+    "outcome": "Un partage contrôlé, chiffré et traçable."
+  },
+  "siem-elk": {
+    "accent": "#64ffda",
+    "hook": "Des journaux bruts aux événements exploitables.",
+    "scenario": "Un échec de connexion Windows (4625) sert d’exemple fictif.",
+    "steps": [
+      {
+        "label": "Collecter",
+        "tech": "Winlogbeat · Filebeat · Syslog",
+        "detail": "Les sources Windows et Ubuntu transmettent leurs journaux.",
+        "signal": "EVENT / 4625",
+        "sample": "Windows LAB-02 · Event ID 4625"
+      },
+      {
+        "label": "Normaliser",
+        "tech": "Logstash",
+        "detail": "Le pipeline traite les champs et qualifie les événements de sécurité.",
+        "signal": "CHAMPS / NORMALISÉS",
+        "sample": "event.code = 4625 · event.outcome = failure"
+      },
+      {
+        "label": "Indexer",
+        "tech": "Elasticsearch",
+        "detail": "Les événements traités sont indexés pour permettre leur recherche.",
+        "signal": "INDEX / ALIMENTÉ",
+        "sample": "Document EVT-042 · Index de démonstration"
+      },
+      {
+        "label": "Visualiser",
+        "tech": "Kibana",
+        "detail": "L’analyste explore les échecs de connexion et le contexte des événements.",
+        "signal": "VUE / EXPLOITABLE",
+        "sample": "Kibana · 3 échecs de connexion sur la fenêtre de test"
+      }
+    ],
+    "outcome": "Des logs hétérogènes centralisés et lisibles pour l’analyste."
+  },
+  "teleport": {
+    "accent": "#64ffda",
+    "hook": "Une seule porte d’entrée, des accès traçables.",
+    "scenario": "Un utilisateur fictif demande une session SSH.",
+    "steps": [
+      {
+        "label": "Identifier",
+        "tech": "Utilisateur · MFA",
+        "detail": "L’utilisateur passe par l’authentification renforcée.",
+        "signal": "MFA / VALIDÉ",
+        "sample": "analyste-demo · Second facteur validé"
+      },
+      {
+        "label": "Autoriser",
+        "tech": "Teleport CE · RBAC",
+        "detail": "Les droits associés au rôle sont examinés avant l’accès.",
+        "signal": "RÔLE / AUTORISÉ",
+        "sample": "Rôle maintenance · Accès à lab-ssh-01 accordé"
+      },
+      {
+        "label": "Connecter",
+        "tech": "SSH · Debian / Docker",
+        "detail": "La session SSH autorisée transite par la solution d’accès centralisé.",
+        "signal": "SESSION / OUVERTE",
+        "sample": "Session SSH DEMO-042 · Cible lab-ssh-01"
+      },
+      {
+        "label": "Tracer",
+        "tech": "Audit des sessions",
+        "detail": "La traçabilité permet de retrouver les informations de la session.",
+        "signal": "AUDIT / DISPONIBLE",
+        "sample": "DEMO-042 · Ouverture et fermeture journalisées"
+      }
+    ],
+    "outcome": "Un accès SSH centralisé, authentifié et auditable."
+  },
+  "allo-mathy": {
+    "accent": "#c1b0ff",
+    "hook": "Une question, du contexte, une réponse pédagogique.",
+    "scenario": "Un élève demande de l’aide sur un exercice fictif.",
+    "steps": [
+      {
+        "label": "Question",
+        "tech": "React",
+        "detail": "L’élève saisit une question mathématique dans l’interface.",
+        "signal": "QUESTION / REÇUE",
+        "sample": "Question · Comment factoriser x² − 9 ?"
+      },
+      {
+        "label": "Rechercher",
+        "tech": "Flask · FAISS",
+        "detail": "La recherche vectorielle récupère des éléments pertinents du corpus.",
+        "signal": "CONTEXTE / RETROUVÉ",
+        "sample": "FAISS · Extrait : identité de la différence de carrés"
+      },
+      {
+        "label": "Générer",
+        "tech": "LLaMA · RAG",
+        "detail": "Le modèle exploite le contexte pour produire une réponse pédagogique.",
+        "signal": "RÉPONSE / GÉNÉRÉE",
+        "sample": "a² − b² = (a − b)(a + b), avec a = x et b = 3"
+      },
+      {
+        "label": "Afficher",
+        "tech": "React · LaTeX",
+        "detail": "L’interface restitue l’explication et la notation mathématique.",
+        "signal": "EXPLICATION / AFFICHÉE",
+        "sample": "x² − 9 = (x − 3)(x + 3)"
+      }
+    ],
+    "outcome": "Une interface pédagogique associant recherche et génération."
+  },
+  "bawabati": {
+    "accent": "#ffd0a1",
+    "hook": "Un portail adapté au rôle de chaque utilisateur.",
+    "scenario": "Un administrateur fictif ouvre une session sur le portail.",
+    "steps": [
+      {
+        "label": "Connexion",
+        "tech": "React",
+        "detail": "L’utilisateur soumet une demande d’authentification.",
+        "signal": "SESSION / DEMANDÉE",
+        "sample": "Compte admin-demo · Connexion demandée"
+      },
+      {
+        "label": "Vérifier",
+        "tech": "Django · MySQL",
+        "detail": "Le backend vérifie l’identité et les données associées à la session.",
+        "signal": "IDENTITÉ / VALIDÉE",
+        "sample": "Django · Session de démonstration ouverte"
+      },
+      {
+        "label": "Autoriser",
+        "tech": "Rôles · Permissions",
+        "detail": "Le serveur applique les droits correspondant au profil.",
+        "signal": "RÔLE / ADMIN",
+        "sample": "Permission · Gestion des utilisateurs autorisée"
+      },
+      {
+        "label": "Afficher",
+        "tech": "API REST · React",
+        "detail": "Le portail affiche le tableau de bord correspondant aux droits autorisés.",
+        "signal": "VUE / ADMIN",
+        "sample": "Tableau de bord · 12 comptes fictifs"
+      }
+    ],
+    "outcome": "Une application structurée par rôles et permissions."
+  },
+  "kouali-s": {
+    "accent": "#64ffda",
+    "hook": "Trois profils, une expérience cohérente.",
+    "scenario": "Un vendeur fictif consulte son espace de suivi.",
+    "steps": [
+      {
+        "label": "Choisir",
+        "tech": "Acheteur · Vendeur · Livreur",
+        "detail": "Le scénario choisit le parcours vendeur parmi les profils disponibles.",
+        "signal": "PROFIL / VENDEUR",
+        "sample": "Profil sélectionné · Vendeur"
+      },
+      {
+        "label": "Naviguer",
+        "tech": "HTML · Bootstrap",
+        "detail": "Le tableau de bord adapté au profil s’affiche.",
+        "signal": "ESPACE / OUVERT",
+        "sample": "Tableau de bord · Suivi des ventes"
+      },
+      {
+        "label": "Interagir",
+        "tech": "JavaScript",
+        "detail": "Les interactions de l’interface permettent d’explorer les informations.",
+        "signal": "VUE / FILTRÉE",
+        "sample": "Filtre d’affichage · Avril à juin"
+      },
+      {
+        "label": "Visualiser",
+        "tech": "Chart.js",
+        "detail": "Les graphiques présentent les données fictives de manière lisible.",
+        "signal": "GRAPHIQUE / AFFICHÉ",
+        "sample": "Ventes fictives · Avril 6 · Mai 9 · Juin 12"
+      }
+    ],
+    "outcome": "Des interfaces responsive adaptées à plusieurs profils."
+  }
+}

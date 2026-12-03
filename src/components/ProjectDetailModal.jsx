@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import ProjectDemo from './ProjectDemo';
 
 export default function ProjectDetailModal({ project, onClose }) {
   const dialogRef = useRef(null);
@@ -30,6 +31,7 @@ export default function ProjectDetailModal({ project, onClose }) {
         <div className="project-context"><p>{project.context}</p><p><strong>Ma contribution : </strong>{project.role}</p></div>
         <p id="project-summary">{project.overview}</p>
         <div className="tech-list">{project.technologies.map(tech => <span key={tech}>{tech}</span>)}</div>
+        <ProjectDemo projectId={project.id} />
         <section><h3>Le besoin</h3><p>{project.challenge}</p></section>
         <section><h3>Les réalisations</h3><ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul></section>
         <section><h3>L’architecture</h3><div className="architecture">{project.architecture.map((step, index) => <p key={step}><span>0{index + 1}</span>{step}</p>)}</div></section>

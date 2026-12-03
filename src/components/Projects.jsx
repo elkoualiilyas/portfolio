@@ -19,7 +19,7 @@ export default function Projects() {
           {visibleProjects.map((project, index) => (
             <button type="button" className={`project-card project-${index % 3}`} key={project.id} onClick={() => setSelectedProject(project)} aria-haspopup="dialog" aria-label={`Voir le projet ${project.title}`}>
               <div className="project-art" aria-hidden="true"><span className="project-number">{String(index + 1).padStart(2, '0')} / {project.year}</span><span className="project-mark">{project.mark}</span><span className="project-art-label">{project.category}</span></div>
-              <div className="project-body"><p className="eyebrow">{project.category}</p><h3>{project.title}</h3><p className="project-subtitle">{project.subtitle}</p><p className="project-description">{project.description}</p><div className="tech-list">{project.technologies.slice(0, 4).map(tech => <span key={tech}>{tech}</span>)}</div><span className="project-cta">Voir l’étude de projet <span aria-hidden="true">↗</span></span></div>
+              <div className="project-body"><p className="eyebrow">{project.category}</p><h3>{project.title}</h3><p className="project-subtitle">{project.subtitle}</p><p className="project-description">{project.description}</p><div className="tech-list">{project.technologies.slice(0, 4).map(tech => <span key={tech}>{tech}</span>)}</div><span className="project-cta">Voir l’étude et la démo <span aria-hidden="true">↗</span></span></div>
             </button>
           ))}
         </div>
